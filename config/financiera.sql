@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 20-12-2025 a las 00:47:55
+-- Tiempo de generación: 30-11-2026 a las 18:29:36
 -- Versión del servidor: 10.4.24-MariaDB
 -- Versión de PHP: 8.1.6
 
@@ -48,6 +48,24 @@ CREATE TABLE `cuotas_prestamo` (
   `fecha_vencimiento` date NOT NULL,
   `estado` enum('pendiente','pagada') DEFAULT 'pendiente'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Volcado de datos para la tabla `cuotas_prestamo`
+--
+
+INSERT INTO `cuotas_prestamo` (`id`, `prestamo_id`, `numero_cuota`, `monto`, `fecha_vencimiento`, `estado`) VALUES
+(1, 5, 1, '7500.00', '2026-01-22', 'pendiente'),
+(2, 5, 2, '7500.00', '2026-02-22', 'pendiente'),
+(3, 5, 3, '7500.00', '2026-03-22', 'pendiente'),
+(4, 5, 4, '7500.00', '2026-04-22', 'pagada'),
+(5, 5, 5, '7500.00', '2026-05-22', 'pendiente'),
+(6, 5, 6, '7500.00', '2026-06-22', 'pendiente'),
+(7, 5, 7, '7500.00', '2026-07-22', 'pendiente'),
+(8, 5, 8, '7500.00', '2026-08-22', 'pendiente'),
+(9, 5, 9, '7500.00', '2026-09-22', 'pendiente'),
+(10, 5, 10, '7500.00', '2026-10-22', 'pendiente'),
+(11, 5, 11, '7500.00', '2026-11-22', 'pendiente'),
+(12, 5, 12, '7500.00', '2026-12-22', 'pendiente');
 
 -- --------------------------------------------------------
 
@@ -118,7 +136,8 @@ CREATE TABLE `solicitudes_prestamos` (
 INSERT INTO `solicitudes_prestamos` (`id`, `usuario_id`, `producto_id`, `monto_solicitado`, `estado`, `tipo_empleo`, `ingresos_mensuales`, `motivo_prestamo`, `plazo_meses`, `fecha_solicitud`, `monto_total`, `cuota_mensual`) VALUES
 (2, 18, 1, '75000.00', 'rechazado', 'relacion_independiente', '341212.00', 'a', 12, '2025-12-19 22:18:33', NULL, NULL),
 (3, 18, 1, '321.00', 'aprobado', 'relacion_independiente', '12000000.00', 'Porque sí', 36, '2025-12-19 23:19:41', '5578.98', '154.97'),
-(4, 19, 1, '1213.00', 'aprobado', 'relacion_independiente', '123123.00', '12', 12, '2025-12-19 23:23:50', '7835.98', '653.00');
+(4, 19, 1, '1213.00', 'aprobado', 'relacion_independiente', '123123.00', '12', 12, '2025-12-19 23:23:50', '7835.98', '653.00'),
+(5, 18, 1, '90000.00', 'aprobado', 'relacion_independiente', '1200000.00', 'A', 12, '2025-12-22 17:45:58', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -151,16 +170,18 @@ CREATE TABLE `usuarios` (
   `telefono` varchar(20) NOT NULL,
   `provincia` varchar(50) NOT NULL,
   `fecha_nacimiento` date NOT NULL,
-  `rol` enum('admin','usuario') NOT NULL DEFAULT 'usuario'
+  `rol` enum('admin','usuario') NOT NULL DEFAULT 'usuario',
+  `activo` tinyint(1) DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Volcado de datos para la tabla `usuarios`
 --
 
-INSERT INTO `usuarios` (`id`, `nombre`, `email`, `contrasena`, `saldo`, `apellido`, `dni`, `telefono`, `provincia`, `fecha_nacimiento`, `rol`) VALUES
-(18, 'Ezequiel Matias', 'Pmnavarro1969@gmail.com', '$2y$10$tw230nsoXnl1RFcwzjrzH.QeEQT6UYQiLlc3enyz/pdao2VbN27Zi', '0.00', 'Sosa', '46752695', '1159139848', 'Buenos Aires', '2005-06-07', 'admin'),
-(19, 'Camila ', 'camybelensosa@gmail.com', '$2y$10$UCs2JB30/yoAkEqztFldEeKHua9lqnwFRc6xIoIlU1diMeA49mP52', '0.00', 'Sosa', '48181435', '1159139848', 'Buenos Aires', '2002-02-07', 'usuario');
+INSERT INTO `usuarios` (`id`, `nombre`, `email`, `contrasena`, `saldo`, `apellido`, `dni`, `telefono`, `provincia`, `fecha_nacimiento`, `rol`, `activo`) VALUES
+(18, 'Ezequiel Matias', 'ezesosa136@gmail.com', '$2y$10$tw230nsoXnl1RFcwzjrzH.QeEQT6UYQiLlc3enyz/pdao2VbN27Zi', '0.00', 'Sosa', '46752695', '1159139848', 'Buenos Aires', '2005-06-07', 'admin', 1),
+(19, 'Camila ', 'camybelensosa@gmail.com', '$2y$10$UCs2JB30/yoAkEqztFldEeKHua9lqnwFRc6xIoIlU1diMeA49mP52', '0.00', 'Sosa', '48181435', '1159139848', 'Buenos Aires', '2002-02-07', 'usuario', 1),
+(21, 'Ezequiel Matias', 'patatososa12@gmail.com', '$2y$10$2gGVRt/tOiWyWQ3dSYDepu2WAf4f3ARhuUPbAPmmx92HdnXCTfXZm', '0.00', 'Sosa', '12345678', '1159139848', 'Buenos Aires', '4124-04-23', 'usuario', 1);
 
 --
 -- Índices para tablas volcadas
@@ -229,7 +250,7 @@ ALTER TABLE `cuentas_bancarias`
 -- AUTO_INCREMENT de la tabla `cuotas_prestamo`
 --
 ALTER TABLE `cuotas_prestamo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT de la tabla `empleados`
@@ -247,7 +268,7 @@ ALTER TABLE `productos_financieros`
 -- AUTO_INCREMENT de la tabla `solicitudes_prestamos`
 --
 ALTER TABLE `solicitudes_prestamos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `transacciones`
@@ -259,7 +280,7 @@ ALTER TABLE `transacciones`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- Restricciones para tablas volcadas

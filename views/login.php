@@ -217,9 +217,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             placeholder="Ingrese su contraseña" autocomplete="current-password" required>
 
         </div>
+        <div class="text-end mb-3">
 
+          <a href="recuperar_password.php">
+            ¿Olvidaste tu contraseña?
+          </a>
+
+        </div>
         <button type="submit" class="btn btn-primary mb-3">
           Iniciar Sesión
+
         </button>
 
       </form>
